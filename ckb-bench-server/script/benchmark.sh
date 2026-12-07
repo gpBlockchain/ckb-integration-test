@@ -40,14 +40,6 @@ clean_ckb_env(){
 }
 
 
-function clean_ckb_bench_env(){
-  ansible_config
-  cd $ANSIBLE_DIRECTORY
-  ansible-playbook playbook.yml \
-    -e 'hostname=bastions' -e 'node=bastions' \
-    -t ckb_bench_stop,ckb_bench_clean
-}
-
 ansible_ckb_restart() {
   ansible_config
   cd $ANSIBLE_DIRECTORY
@@ -112,14 +104,7 @@ link_node_p2p() {
 function ansible_wait_ckb_benchmark() {
     ansible_config
     cd $ANSIBLE_DIRECTORY
-    ansible-playbook playbook.yml -e 'hostname=bastions node=bastions'  -t ckb_benchmark_install
-    ansible-playbook playbook.yml -e 'hostname=bastions node=bastions'  -t ckb_benchmark_prepare
-    ansible-playbook playbook.yml -e 'hostname=bastions node=bastions'  -t ckb_bench_stop
-    ansible-playbook playbook.yml -e 'hostname=bastions node=bastions ckb_bench_n_inout=1'  -t ckb_benchmark_with_tps
-    ansible-playbook playbook.yml -e 'hostname=bastions node=bastions ckb_bench_n_inout=2'  -t ckb_benchmark_with_tps
-    ansible-playbook playbook.yml -e 'hostname=bastions node=bastions ckb_bench_n_inout=5'  -t ckb_benchmark_with_tps
-    ansible-playbook playbook.yml -e 'hostname=bastions node=bastions ckb_bench_n_inout=10'  -t ckb_benchmark_with_tps
-    ansible-playbook playbook.yml -e 'hostname=bastions' -e 'node=bastions' -e "ckb_bench_log_file=demo.tar.gz" -t process_result
+    ansible-playbook local_benchmark.yml
 }
 
 function main() {
@@ -166,7 +151,6 @@ function main() {
             clean_ckb_env node1 &
             clean_ckb_env node2 &
             clean_ckb_env node3 &
-            clean_ckb_bench_env &
             wait
             echo "clean finished"
             ;;
