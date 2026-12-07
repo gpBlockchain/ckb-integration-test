@@ -12,7 +12,7 @@
 ## 1. 本次使用的参数
 
 ```bash
-export RPC_URL="http://52.76.106.120:8334"
+export RPC_URL="http://16.162.99.28:8334"
 export CKB_BENCH_DIR="/Users/guopenglin/demo4/ckb-integration-test/ckb-bench"
 export CKB_CLI="/Users/guopenglin/PycharmProjects/fiber-py-integration-test/source/ckb-cli"
 
