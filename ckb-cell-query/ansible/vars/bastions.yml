@@ -1,4 +1,4 @@
-ckb_urls: [ "http://172.31.46.97:8020,http://172.31.42.77:8021,http://16.162.99.28:8322" ]
+ckb_urls: [ "http://172.31.46.97:8020,http://172.31.42.77:8021,http://16.162.99.28:8323" ]
 ckb_mining_interval_ms: 18000
 
 # {{ ckb_benchmark_workspace }}/ckb-bench bench \

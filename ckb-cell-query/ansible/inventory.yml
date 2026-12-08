@@ -13,6 +13,7 @@ all:
       ansible_host: 16.162.99.28
       internal_ip: 16.162.99.28
     bastions:
+      ansible_connection: local
       ansible_user: ckb
       ansible_host: 52.76.106.120
       internal_ip: 172.31.28.136

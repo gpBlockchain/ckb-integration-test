@@ -147,7 +147,7 @@ node_rpc_url() {
   local host
   local port
 
-  host=$(ansible-inventory --inventory "$ANSIBLE_INVENTORY" --host "$node" | jq -er '.ansible_host')
+  host=$(ansible-inventory --inventory "$ANSIBLE_INVENTORY" --host "$node" | jq -er '.internal_ip // .ansible_host')
   port=$(awk -F: '/^[[:space:]]*ckb_rpc_listen_address:/ { gsub(/[[:space:]"]/, "", $0); print $NF; exit }' "$ANSIBLE_DIRECTORY/vars/$node.yml")
 
   if ! [[ "$port" =~ ^[0-9]+$ ]]; then

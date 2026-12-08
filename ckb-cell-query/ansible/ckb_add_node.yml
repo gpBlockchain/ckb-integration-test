@@ -1,12 +1,6 @@
-- name: Get node1 internal ip
+- name: Select the peer address reachable from the dialing node
   set_fact:
-    node1_p2p_ip: "{{ hostvars[n1]['internal_ip'] }}"
-  when: hostvars[n1]['internal_ip'] is defined
-
-- name: Get node1 external ip
-  set_fact:
-    node1_p2p_ip: "{{ hostvars[n1]['ansible_host'] }}"
-  when: hostvars[n1]['internal_ip'] is not defined
+    node1_p2p_ip: "{{ hostvars[n1].ansible_host if 'node3' in [n1, n2] else hostvars[n1].internal_ip | default(hostvars[n1].ansible_host) }}"
 
 
 - name: Load variables from var file
@@ -22,7 +16,7 @@
 
 - name: node1 RPC Call `local_node_info` get node id
   uri:
-    url: "http://{{ node1_p2p_ip }}:{{ node1_rpc_port_number }}"
+    url: "http://127.0.0.1:{{ node1_rpc_port_number }}"
     method: POST
     body_format: json
     body:
@@ -44,17 +38,6 @@
 
 
 
-- name: Get node2 internal ip
-  set_fact:
-    node2_p2p_ip: "{{ hostvars[n2]['internal_ip'] }}"
-  when: hostvars[n2]['internal_ip'] is defined
-
-- name: Get node2 external ip
-  set_fact:
-    node2_p2p_ip: "{{ hostvars[n2]['ansible_host'] }}"
-  when: hostvars[n2]['internal_ip'] is not defined
-
-
 - name: Load variables from var file
   include_vars: "{{ n2 }}.yml"  # Replace with the actual var file path
 
@@ -65,8 +48,9 @@
 
 
 - name: add node
+  delegate_to: "{{ n2 }}"
   uri:
-    url: "http://{{ node2_p2p_ip }}:{{ node2_rpc_port_number }}"
+    url: "http://127.0.0.1:{{ node2_rpc_port_number }}"
     method: POST
     body_format: json
     body:
