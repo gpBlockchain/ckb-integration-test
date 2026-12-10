@@ -7,17 +7,22 @@ VENV_DIRECTORY=${VENV_DIRECTORY:-"$SCRIPT_DIRECTORY/.venv"}
 PYTHON_BIN=${PYTHON_BIN:-python3}
 
 cleanup() {
-  if ! bash script/run.sh clean_job; then
+  cd "$SCRIPT_DIRECTORY"
+  stop_local_miners
+  if ! bash script/run.sh clean_ckb_env; then
     echo "Warning: benchmark cleanup failed" >&2
   fi
 }
 
 cd "$SCRIPT_DIRECTORY"
+source "$SCRIPT_DIRECTORY/script/local-runtime.sh"
+trap stop_local_miners EXIT
+prepare_query_runtime
 trap cleanup EXIT
 
 bash script/run.sh setup
 bash script/run.sh run 98400f6a67af07025f5959af35ed653d649f745b8f54bf3f07bef9bd605ee946.1w.1024w.cell
-bash script/run.sh bench
+run_local_cases
 
 if [[ ! -x "$VENV_DIRECTORY/bin/python" ]]; then
   "$PYTHON_BIN" -m venv "$VENV_DIRECTORY"
