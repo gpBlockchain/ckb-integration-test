@@ -2,17 +2,17 @@ all:
   hosts:
     node1:
       ansible_user: ckb
-      ansible_host: 18.166.86.54
-      internal_ip: 172.31.37.178
+      ansible_host: 13.214.49.247
+      internal_ip: 172.31.46.97
     node2:
       ansible_user: ckb
-      ansible_host: 18.163.87.248
-      internal_ip: 172.31.45.100
+      ansible_host: 13.213.203.124
+      internal_ip: 172.31.42.77
     node3:
       ansible_user: ckb
-      ansible_host: 18.163.155.251
-      internal_ip: 172.31.36.9
+      ansible_host: 16.162.99.28
+      internal_ip: 16.162.99.28
     bastions:
-      ansible_user: ckb
-      ansible_host: 18.162.235.225
-      internal_ip: 172.31.35.87
+      ansible_connection: local
+      ansible_host: localhost
+      internal_ip: 172.31.28.136
